@@ -27,8 +27,8 @@ jobs:
       - name: Install
         run: |
           python -m pip install -q --upgrade pip
-          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
-          echo "torch==2.5.1" > /tmp/pin.txt; echo "torchvision==0.20.1" >> /tmp/pin.txt
+          pip install -q torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+          echo "torch==2.8.0" > /tmp/pin.txt; echo "torchvision==0.23.0" >> /tmp/pin.txt
           PIP_CONSTRAINT=/tmp/pin.txt pip install -q diffusers transformers accelerate einops omegaconf \
             opencv-python-headless trimesh pymeshlab pygltflib scikit-image safetensors \
             huggingface_hub tqdm pyyaml rembg onnxruntime
