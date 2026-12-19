@@ -24,8 +24,10 @@ jobs:
           key: hf-indic-parler-6ffcecc
       - name: Install
         run: |
-          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
-          pip install --quiet git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          printf 'torch==2.5.1\ntorchaudio==2.5.1\n' > /tmp/pin.txt
+          PIP_CONSTRAINT=/tmp/pin.txt pip install --quiet --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile
+          python -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__)"
       - name: Make lines
         run: python tools/voice.py ${{ inputs.episode || 'ep01' }} ${{ inputs.redo == 'yes' && '--redo' || '' }}
       - name: Save to repo
