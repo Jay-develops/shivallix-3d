@@ -1,0 +1,53 @@
+name: shape
+
+on:
+  push:
+    paths:
+      - 'ep*/char/*.png'
+      - 'tools/shape.py'
+      - '.github/workflows/shape.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1234, 777]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          echo "torch==2.5.1" > /tmp/pin.txt; echo "torchvision==0.20.1" >> /tmp/pin.txt
+          PIP_CONSTRAINT=/tmp/pin.txt pip install -q diffusers transformers accelerate einops omegaconf \
+            opencv-python-headless trimesh pymeshlab pygltflib scikit-image safetensors \
+            huggingface_hub tqdm pyyaml rembg onnxruntime
+          git clone -q --depth 1 https://github.com/Tencent-Hunyuan/Hunyuan3D-2 hy3d
+      - name: Make shape
+        run: |
+          set -o pipefail
+          python tools/shape.py ep01/char/jay-pixar.png out ${{ matrix.seed }} 30 320 2>&1 | tee shape.log \
+            || { echo '```' >> $GITHUB_STEP_SUMMARY; tail -40 shape.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shape-${{ matrix.seed }}
+          path: out/
+      - name: Commit
+        run: |
+          cp out/shape-${{ matrix.seed }}.glb ep01/char/
+          [ "${{ matrix.seed }}" = "1234" ] && cp out/cut.png ep01/char/jay-cut.png || true
+          git config user.name voice-bot
+          git config user.email voice-bot@users.noreply.github.com
+          git add ep01/char
+          git commit -m "Shape ${{ matrix.seed }}" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 7; done
