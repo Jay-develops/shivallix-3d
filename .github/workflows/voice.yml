@@ -26,10 +26,13 @@ jobs:
         run: |
           pip install --quiet torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           printf 'torch==2.5.1\ntorchaudio==2.5.1\n' > /tmp/pin.txt
-          PIP_CONSTRAINT=/tmp/pin.txt pip install --quiet --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile
+          PIP_CONSTRAINT=/tmp/pin.txt pip install --quiet --extra-index-url https://download.pytorch.org/whl/cpu git+https://github.com/huggingface/parler-tts.git soundfile sentencepiece
+          pip install --quiet --upgrade --no-deps "protobuf>=5.28"
           python -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__)"
       - name: Make lines
-        run: python tools/voice.py ${{ inputs.episode || 'ep01' }} ${{ inputs.redo == 'yes' && '--redo' || '' }}
+        run: |
+          set -o pipefail
+          python tools/voice.py ${{ inputs.episode || 'ep01' }} ${{ inputs.redo == 'yes' && '--redo' || '' }} 2>&1 | tee /tmp/voice.log || { echo '### Voice failed' >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; tail -25 /tmp/voice.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; exit 1; }
       - name: Save to repo
         run: |
           git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
