@@ -26,12 +26,13 @@ jobs:
           python-version: '3.10'
       - name: Install
         run: |
+          sudo apt-get install -y -qq libopengl0 libglu1-mesa > /dev/null
           python -m pip install -q --upgrade pip
-          pip install -q torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-          echo "torch==2.8.0" > /tmp/pin.txt; echo "torchvision==0.23.0" >> /tmp/pin.txt
-          PIP_CONSTRAINT=/tmp/pin.txt pip install -q diffusers transformers accelerate einops omegaconf \
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          echo "torch==2.5.1" > /tmp/pin.txt; echo "torchvision==0.20.1" >> /tmp/pin.txt
+          PIP_CONSTRAINT=/tmp/pin.txt pip install -q diffusers==0.31.0 transformers==4.46.3 accelerate==1.1.1 huggingface_hub==0.26.5 einops omegaconf \
             opencv-python-headless trimesh pymeshlab pygltflib scikit-image safetensors \
-            huggingface_hub tqdm pyyaml rembg onnxruntime
+            tqdm pyyaml rembg onnxruntime
           git clone -q --depth 1 https://github.com/Tencent-Hunyuan/Hunyuan3D-2 hy3d
       - name: Make shape
         run: |
