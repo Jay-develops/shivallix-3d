@@ -13,17 +13,25 @@ EP = sys.argv[1]; REDO = '--redo' in sys.argv
 DESC = ("Aman speaks in a confident, friendly and expressive voice at a moderate pace, like a teacher "
         "explaining something exciting. The recording is very high quality, very close-sounding, with no background noise.")
 
+# other speakers, chosen per line with "who" in lines.json (ep02: R = Ramesh bhai, P = Pinku the map pin)
+WHO = {
+    'R': ("Rohit speaks in a warm, slightly deep and expressive voice, like a middle-aged shopkeeper who is a little "
+          "dramatic, at a moderate pace. The recording is very high quality, very close-sounding, with no background noise."),
+    'P': ("Divya speaks in a crisp, calm, deadpan and witty voice at a slightly fast pace. "
+          "The recording is very high quality, very close-sounding, with no background noise."),
+}
+
 torch.set_num_threads(os.cpu_count() or 4)
 model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL, revision=REV).eval()
 tok = AutoTokenizer.from_pretrained(MODEL, revision=REV)
 dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
-d = dtok(DESC, return_tensors='pt')
+D = {k: dtok(v, return_tensors='pt') for k, v in {**WHO, None: DESC}.items()}
 os.makedirs(f'{EP}/voice', exist_ok=True)
 for x in json.load(open(f'{EP}/lines.json', encoding='utf-8')):
     out = f"{EP}/voice/{x['id']}.wav"
     if os.path.exists(out) and not REDO: continue
     t0 = time.time(); torch.manual_seed(int(x.get('seed', 7)))
-    p = tok(x['say'], return_tensors='pt')
+    p = tok(x['say'], return_tensors='pt'); d = D[x.get('who')]
     with torch.no_grad():
         a = model.generate(input_ids=d.input_ids, attention_mask=d.attention_mask,
                            prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask)

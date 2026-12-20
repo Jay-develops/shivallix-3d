@@ -32,7 +32,9 @@ jobs:
       - name: Make lines
         run: |
           set -o pipefail
-          python tools/voice.py ${{ inputs.episode || 'ep01' }} ${{ inputs.redo == 'yes' && '--redo' || '' }} 2>&1 | tee /tmp/voice.log || { echo '### Voice failed' >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; tail -25 /tmp/voice.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; exit 1; }
+          # a push makes the missing lines of every episode; a manual run only the episode asked for
+          EPS="${{ inputs.episode }}"; [ -n "$EPS" ] || EPS=$(ls -d ep*/ | tr -d /)
+          for e in $EPS; do if [ -f $e/lines.json ]; then python tools/voice.py $e ${{ inputs.redo == 'yes' && '--redo' || '' }} || exit 1; fi; done 2>&1 | tee /tmp/voice.log || { echo '### Voice failed' >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; tail -25 /tmp/voice.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; exit 1; }
       - name: Save to repo
         run: |
           git config user.name "voice-bot"; git config user.email "voice-bot@users.noreply.github.com"
