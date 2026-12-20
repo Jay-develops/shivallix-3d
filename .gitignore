@@ -1,5 +1,7 @@
-voice-draft/
-out/
 audio/l*.raw
-tools/.render-chrome/
+ep*/audio/v.raw
+ep*/out/
 ep01/me/
+out/
+tools/.render-chrome/
+voice-draft/

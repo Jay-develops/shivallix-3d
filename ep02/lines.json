@@ -1,21 +1,121 @@
 [
- {"id": "r1", "who": "R", "say": "पिंकू... मैंने 'मिठाई नियर मी' सर्च किया।", "cap": "Pinku... maine 'mithai near me' search kiya."},
- {"id": "r2", "who": "R", "say": "मेरी ही दुकान नहीं दिखी।", "cap": "Meri hi dukaan nahi dikhi."},
- {"id": "p1", "who": "P", "say": "क्योंकि गूगल पे आप जनरल स्टोर हो, रमेश भाई।", "cap": "Kyunki Google pe aap 'General Store' ho, Ramesh bhai."},
- {"id": "r3", "who": "R", "say": "तीस साल से मिठाई बेच रहा हूँ!", "cap": "Tees saal se mithai bech raha hoon!"},
- {"id": "p2", "who": "P", "say": "गूगल तीस साल नहीं देखता। कैटेगरी देखता है।", "cap": "Google tees saal nahi dekhta. Category dekhta hai."},
- {"id": "r4", "who": "R", "say": "ठीक है। स्वीट शॉप कर दिया।", "cap": "Theek hai. 'Sweet Shop' kar diya."},
- {"id": "p3", "who": "P", "say": "शाबाश। दूसरी बात: आपका पिन अभी नदी में है।", "cap": "Shabaash. Doosri baat: aapka pin abhi nadi mein hai."},
- {"id": "r5", "who": "R", "say": "नदी में?!", "cap": "Nadi mein?!"},
- {"id": "p4", "who": "P", "say": "हाँ। मछलियाँ आपको फाइव स्टार दे रही हैं।", "cap": "Haan. Machhliyan aapko 5 star de rahi hain."},
- {"id": "p5", "who": "P", "say": "कस्टमर पास की दुकान देखता है। पिन गलत, तो आप दूर हो।", "cap": "Customer paas ki dukaan dekhta hai. Pin galat, toh aap door ho."},
- {"id": "r6", "who": "R", "say": "ठीक किया। अब?", "cap": "Theek kiya. Ab?"},
- {"id": "p6", "who": "P", "say": "तीसरी बात: रिव्यूज़। हर कस्टमर से मांगो, और हर रिव्यू का जवाब दो।", "cap": "Teesri baat: reviews. Har customer se maango, aur har review ka jawab do."},
- {"id": "r7", "who": "R", "say": "शर्मा जी ने वन स्टार दिया था। मैंने जवाब लिखा: आप भी।", "cap": "Sharma ji ne 1 star diya tha. Maine jawab likha: 'aap bhi.'"},
- {"id": "p7", "who": "P", "say": "वो वाला जवाब नहीं।", "cap": "Woh wala jawab nahi."},
- {"id": "r8", "who": "R", "say": "गूगल को पैसे दे दूँ तो?", "cap": "Google ko paise de doon toh?"},
- {"id": "p8", "who": "P", "say": "पैसे से ऐड मिलता है। मैप की रैंकिंग नहीं।", "cap": "Paise se ad milta hai. Map ki ranking nahi."},
- {"id": "r9", "who": "R", "say": "तो कैटेगरी, सही पिन, और रिव्यूज़।", "cap": "Toh category, sahi pin, aur reviews."},
- {"id": "p9", "who": "P", "say": "और जवाब में आप भी नहीं।", "cap": "Aur jawab mein 'aap bhi' nahi."},
- {"id": "cta", "who": "P", "say": "आपकी दुकान गूगल पे दिखती है? कमेंट करो चेक। हम फ्री में देख देंगे।", "cap": "Aapki dukaan Google pe dikhti hai? Comment karo CHECK. Hum free mein dekh denge."}
+ {
+  "id": "r1",
+  "who": "R",
+  "say": "पिंकू... मैंने 'मिठाई नियर मी' सर्च किया।",
+  "cap": "Pinku... maine 'mithai near me' search kiya."
+ },
+ {
+  "id": "r2",
+  "who": "R",
+  "say": "मेरी ही दुकान नहीं दिखी।",
+  "cap": "Meri hi dukaan nahi dikhi.",
+  "pause": 0.45
+ },
+ {
+  "id": "p1",
+  "who": "P",
+  "say": "क्योंकि गूगल पे आप जनरल स्टोर हो, रमेश भाई।",
+  "cap": "Kyunki Google pe aap 'General Store' ho, Ramesh bhai."
+ },
+ {
+  "id": "r3",
+  "who": "R",
+  "say": "तीस साल से मिठाई बेच रहा हूँ!",
+  "cap": "Tees saal se mithai bech raha hoon!"
+ },
+ {
+  "id": "p2",
+  "who": "P",
+  "say": "गूगल तीस साल नहीं देखता। कैटेगरी देखता है।",
+  "cap": "Google tees saal nahi dekhta. Category dekhta hai."
+ },
+ {
+  "id": "r4",
+  "who": "R",
+  "say": "ठीक है। स्वीट शॉप कर दिया।",
+  "cap": "Theek hai. 'Sweet Shop' kar diya."
+ },
+ {
+  "id": "p3",
+  "who": "P",
+  "say": "शाबाश। दूसरी बात: आपका पिन अभी नदी में है।",
+  "cap": "Shabaash. Doosri baat: aapka pin abhi nadi mein hai."
+ },
+ {
+  "id": "r5",
+  "who": "R",
+  "say": "नदी में?!",
+  "cap": "Nadi mein?!",
+  "pause": 0.25
+ },
+ {
+  "id": "p4",
+  "who": "P",
+  "say": "हाँ। मछलियाँ आपको फाइव स्टार दे रही हैं।",
+  "cap": "Haan. Machhliyan aapko 5 star de rahi hain."
+ },
+ {
+  "id": "p5",
+  "who": "P",
+  "say": "कस्टमर पास की दुकान देखता है। पिन गलत, तो आप दूर हो।",
+  "cap": "Customer paas ki dukaan dekhta hai. Pin galat, toh aap door ho."
+ },
+ {
+  "id": "r6",
+  "who": "R",
+  "say": "ठीक किया। अब?",
+  "cap": "Theek kiya. Ab?"
+ },
+ {
+  "id": "p6",
+  "who": "P",
+  "say": "तीसरी बात: रिव्यूज़। हर कस्टमर से मांगो, और हर रिव्यू का जवाब दो।",
+  "cap": "Teesri baat: reviews. Har customer se maango, aur har review ka jawab do."
+ },
+ {
+  "id": "r7",
+  "who": "R",
+  "say": "शर्मा जी ने वन स्टार दिया था। मैंने जवाब लिखा: आप भी।",
+  "cap": "Sharma ji ne 1 star diya tha. Maine jawab likha: 'aap bhi.'",
+  "pause": 0.9
+ },
+ {
+  "id": "p7",
+  "who": "P",
+  "say": "वो वाला जवाब नहीं।",
+  "cap": "Woh wala jawab nahi.",
+  "pause": 0.4
+ },
+ {
+  "id": "r8",
+  "who": "R",
+  "say": "गूगल को पैसे दे दूँ तो?",
+  "cap": "Google ko paise de doon toh?"
+ },
+ {
+  "id": "p8",
+  "who": "P",
+  "say": "पैसे से ऐड मिलता है। मैप की रैंकिंग नहीं।",
+  "cap": "Paise se ad milta hai. Map ki ranking nahi."
+ },
+ {
+  "id": "r9",
+  "who": "R",
+  "say": "तो कैटेगरी, सही पिन, और रिव्यूज़।",
+  "cap": "Toh category, sahi pin, aur reviews."
+ },
+ {
+  "id": "p9",
+  "who": "P",
+  "say": "और जवाब में आप भी नहीं।",
+  "cap": "Aur jawab mein 'aap bhi' nahi.",
+  "pause": 0.5
+ },
+ {
+  "id": "cta",
+  "who": "P",
+  "say": "आपकी दुकान गूगल पे दिखती है? कमेंट करो चेक। हम फ्री में देख देंगे।",
+  "cap": "Aapki dukaan Google pe dikhti hai? Comment karo CHECK. Hum free mein dekh denge."
+ }
 ]
