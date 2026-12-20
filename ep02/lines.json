@@ -1,121 +1,148 @@
 [
  {
-  "id": "r1",
+  "id": "h1",
   "who": "R",
-  "say": "पिंकू... मैंने 'मिठाई नियर मी' सर्च किया।",
-  "cap": "Pinku... maine 'mithai near me' search kiya."
+  "say": "गुप्ता?! पिछले महीने दुकान खोली, और गूगल पे नंबर वन?!",
+  "cap": "Gupta?! Pichhle mahine dukaan kholi... aur Google pe number one?!",
+  "rate": "+18%"
  },
  {
-  "id": "r2",
+  "id": "h2",
+  "who": "P",
+  "say": "और आप नंबर, कहीं नहीं।",
+  "cap": "Aur aap number... kahin nahi.",
+  "pause": 0.5,
+  "rate": "+14%"
+ },
+ {
+  "id": "r1",
   "who": "R",
-  "say": "मेरी ही दुकान नहीं दिखी।",
-  "cap": "Meri hi dukaan nahi dikhi.",
-  "pause": 0.45
+  "say": "मैंने मिठाई नियर मी सर्च किया। मेरी दुकान दिखी ही नहीं।",
+  "cap": "Maine 'mithai near me' search kiya. Meri dukaan dikhi hi nahi.",
+  "pause": 0.4,
+  "rate": "+18%"
  },
  {
   "id": "p1",
   "who": "P",
   "say": "क्योंकि गूगल पे आप जनरल स्टोर हो, रमेश भाई।",
-  "cap": "Kyunki Google pe aap 'General Store' ho, Ramesh bhai."
+  "cap": "Kyunki Google pe aap 'General Store' ho, Ramesh bhai.",
+  "rate": "+14%"
  },
  {
   "id": "r3",
   "who": "R",
   "say": "तीस साल से मिठाई बेच रहा हूँ!",
-  "cap": "Tees saal se mithai bech raha hoon!"
+  "cap": "Tees saal se mithai bech raha hoon!",
+  "rate": "+18%"
  },
  {
   "id": "p2",
   "who": "P",
   "say": "गूगल तीस साल नहीं देखता। कैटेगरी देखता है।",
-  "cap": "Google tees saal nahi dekhta. Category dekhta hai."
+  "cap": "Google tees saal nahi dekhta. Category dekhta hai.",
+  "rate": "+14%"
  },
  {
   "id": "r4",
   "who": "R",
   "say": "ठीक है। स्वीट शॉप कर दिया।",
-  "cap": "Theek hai. 'Sweet Shop' kar diya."
+  "cap": "Theek hai. 'Sweet Shop' kar diya.",
+  "rate": "+18%"
  },
  {
   "id": "p3",
   "who": "P",
   "say": "शाबाश। दूसरी बात: आपका पिन अभी नदी में है।",
-  "cap": "Shabaash. Doosri baat: aapka pin abhi nadi mein hai."
+  "cap": "Shabaash. Doosri baat: aapka pin abhi nadi mein hai.",
+  "rate": "+14%"
  },
  {
   "id": "r5",
   "who": "R",
   "say": "नदी में?!",
   "cap": "Nadi mein?!",
-  "pause": 0.25
+  "pause": 0.25,
+  "rate": "+18%"
  },
  {
   "id": "p4",
   "who": "P",
   "say": "हाँ। मछलियाँ आपको फाइव स्टार दे रही हैं।",
-  "cap": "Haan. Machhliyan aapko 5 star de rahi hain."
+  "cap": "Haan. Machhliyan aapko 5 star de rahi hain.",
+  "rate": "+14%"
  },
  {
   "id": "p5",
   "who": "P",
   "say": "कस्टमर पास की दुकान देखता है। पिन गलत, तो आप दूर हो।",
-  "cap": "Customer paas ki dukaan dekhta hai. Pin galat, toh aap door ho."
+  "cap": "Customer paas ki dukaan dekhta hai. Pin galat, toh aap door ho.",
+  "rate": "+14%"
  },
  {
   "id": "r6",
   "who": "R",
   "say": "ठीक किया। अब?",
-  "cap": "Theek kiya. Ab?"
+  "cap": "Theek kiya. Ab?",
+  "rate": "+18%"
  },
  {
   "id": "p6",
   "who": "P",
   "say": "तीसरी बात: रिव्यूज़। हर कस्टमर से मांगो, और हर रिव्यू का जवाब दो।",
-  "cap": "Teesri baat: reviews. Har customer se maango, aur har review ka jawab do."
+  "cap": "Teesri baat: reviews. Har customer se maango, aur har review ka jawab do.",
+  "rate": "+14%"
  },
  {
   "id": "r7",
   "who": "R",
   "say": "शर्मा जी ने वन स्टार दिया था। मैंने जवाब लिखा: आप भी।",
   "cap": "Sharma ji ne 1 star diya tha. Maine jawab likha: 'aap bhi.'",
-  "pause": 0.9
+  "pause": 0.9,
+  "rate": "+18%"
  },
  {
   "id": "p7",
   "who": "P",
   "say": "वो वाला जवाब नहीं।",
   "cap": "Woh wala jawab nahi.",
-  "pause": 0.4
+  "pause": 0.4,
+  "rate": "+14%"
  },
  {
   "id": "r8",
   "who": "R",
   "say": "गूगल को पैसे दे दूँ तो?",
-  "cap": "Google ko paise de doon toh?"
+  "cap": "Google ko paise de doon toh?",
+  "rate": "+18%"
  },
  {
   "id": "p8",
   "who": "P",
   "say": "पैसे से ऐड मिलता है। मैप की रैंकिंग नहीं।",
-  "cap": "Paise se ad milta hai. Map ki ranking nahi."
+  "cap": "Paise se ad milta hai. Map ki ranking nahi.",
+  "rate": "+14%"
  },
  {
   "id": "r9",
   "who": "R",
   "say": "तो कैटेगरी, सही पिन, और रिव्यूज़।",
-  "cap": "Toh category, sahi pin, aur reviews."
+  "cap": "Toh category, sahi pin, aur reviews.",
+  "rate": "+18%"
  },
  {
   "id": "p9",
   "who": "P",
   "say": "और जवाब में आप भी नहीं।",
   "cap": "Aur jawab mein 'aap bhi' nahi.",
-  "pause": 0.5
+  "pause": 0.5,
+  "rate": "+14%"
  },
  {
   "id": "cta",
   "who": "P",
   "say": "आपकी दुकान गूगल पे दिखती है? कमेंट करो चेक। हम फ्री में देख देंगे।",
-  "cap": "Aapki dukaan Google pe dikhti hai? Comment karo CHECK. Hum free mein dekh denge."
+  "cap": "Aapki dukaan Google pe dikhti hai? Comment karo CHECK. Hum free mein dekh denge.",
+  "rate": "+14%"
  }
 ]

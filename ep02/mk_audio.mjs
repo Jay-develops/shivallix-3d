@@ -4,7 +4,7 @@ const here=import.meta.dirname, FF=process.env.FFMPEG||'D:/toonnest/tools/ffmpeg
 const [VD='voice', IDS]=process.argv.slice(2), L=JSON.parse(fs.readFileSync(here+'/lines.json','utf8')).filter(x=>!IDS||IDS.split(',').includes(x.id));
 const pcm=[], cues=[]; let t=0;
 for(const x of L){
-  const raw=execFileSync(FF,['-v','error','-i',`${here}/${VD}/${x.id}.wav`,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'+(x.who==='P'?',aresample=48000,asetrate=52800,aresample=48000,atempo=0.95':',aresample=48000')+(process.env.TEMPO?',atempo='+process.env.TEMPO:''),'-f','s16le','-ac','1','-ar',String(SR),'-'],{maxBuffer:1e9});
+  const raw=execFileSync(FF,['-v','error','-i',`${here}/${VD}/${x.id}.wav`,'-af','silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'+(x.who==='P'&&process.env.PITCH?',aresample=48000,asetrate=52800,aresample=48000,atempo=0.95':',aresample=48000')+(process.env.TEMPO?',atempo='+process.env.TEMPO:''),'-f','s16le','-ac','1','-ar',String(SR),'-'],{maxBuffer:1e9});
   const d=raw.length/2/SR, words=(x.cap||x.say).split(' '), tot=words.reduce((a,w)=>a+w.length+1,0); let acc=0;
   cues.push({id:x.id,who:x.who,text:x.cap||x.say,s:+t.toFixed(3),e:+(t+d).toFixed(3),words:words.map(w=>{const s=t+d*acc/tot;acc+=w.length+1;return {t:w,s:+s.toFixed(3),e:+(t+d*acc/tot).toFixed(3)}})});
   const gap=x.pause??+(process.env.GAP||0.3); pcm.push(raw,Buffer.alloc(Math.round(gap*SR)*2)); t+=d+gap;
